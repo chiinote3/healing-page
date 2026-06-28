@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心を整えるということ。</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #fafaf8;
+    --cream: #f5f3ee;
+    --text: #2c2c2c;
+    --text-light: #6b6b6b;
+    --green: #4a6741;
+    --green-light: #7a9e70;
+    --gold: #b8965a;
+    --rule: #d8d4cc;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Noto Serif JP', 'Yu Mincho', '游明朝', serif;
+    font-weight: 300;
+    line-height: 2;
+    font-size: 17px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 400px;
+    overflow: hidden;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.82) saturate(0.9);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.45) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 48px;
+    text-align: center;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+  }
+
+  .hero-title {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.25);
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: 0.6em;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.2em;
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── RULE ── */
+  .rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 48px auto;
+    width: 60px;
+  }
+
+  .rule-full {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--green-light);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .section-title {
+    font-size: clamp(17px, 3.5vw, 22px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 16px;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 2.2;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .body-text p {
+    margin-bottom: 1.6em;
+  }
+
+  .body-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    border-left: 2px solid var(--green-light);
+    padding: 16px 24px;
+    margin: 32px 0;
+    background: var(--cream);
+  }
+
+  .quote-block p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 2;
+    margin: 0;
+  }
+
+  /* ── EMOTION LIST ── */
+  .emotion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+  }
+
+  .emotion-tag {
+    font-size: 12px;
+    padding: 6px 16px;
+    border: 1px solid var(--rule);
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  /* ── CHECK LIST ── */
+  .check-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+
+  .check-list li {
+    font-size: 16px;
+    line-height: 2;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text);
+  }
+
+  .check-list li::before {
+    content: '—';
+    color: var(--green-light);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  /* ── FLOW ── */
+  .flow {
+    margin: 32px 0;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .flow-step:last-child {
+    border-bottom: none;
+  }
+
+  .flow-num {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    color: var(--green-light);
+    letter-spacing: 0.1em;
+    min-width: 32px;
+    padding-top: 2px;
+    font-weight: 300;
+  }
+
+  .flow-content h4 {
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .flow-content p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: var(--rule);
+    font-size: 12px;
+    padding: 4px 0;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── NOTICE ── */
+  .notice-box {
+    background: var(--cream);
+    padding: 28px 28px;
+    margin: 32px 0;
+  }
+
+  .notice-box p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 2.1;
+    margin-bottom: 1em;
+  }
+
+  .notice-box p:last-child { margin-bottom: 0; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--off-white);
+    padding: 64px 24px;
+    text-align: center;
+  }
+
+  .closing-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: block;
+    opacity: 0.85;
+    filter: saturate(0.8);
+  }
+
+  .closing p {
+    font-size: 16px;
+    line-height: 2.3;
+    color: var(--text-light);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .closing-name {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    color: var(--rule);
+    letter-spacing: 0.15em;
+    border-top: 1px solid var(--cream);
+  }
+
+  @media (max-width: 480px) {
+    .hero { height: 55vh; }
+    .section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=80" alt="森の光">
+  <div class="hero-overlay">
+    <p class="hero-label">HEALING</p>
+    <h1 class="hero-title">
+      心を整えるということ。
+      <span>私がヒーリングを行う理由</span>
+    </h1>
+  </div>
+</div>
+
+<!-- はじめに -->
+<div class="container">
+  <div class="section">
+    <p class="section-label">INTRODUCTION</p>
+    <h2 class="section-title">はじめに</h2>
+    <div class="body-text">
+      <p>このページをご覧いただき、<br>ありがとうございます。</p>
+      <div class="quote-block">
+        <p>「ヒーリングって何ですか？」<br>
+        「本当に意味があるのでしょうか？」</p>
+      </div>
+      <p>ご相談の中で、このようなご質問をいただくことがあります。</p>
+      <p>目には見えないものだからこそ、<br>不安に感じるのは当然です。</p>
+      <p>だからこそ私は、ヒーリングを受けていただく前に、<br>私自身の考え方を知っていただきたいと思っています。</p>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- 理由 -->
+  <div class="section">
+    <p class="section-label">REASON</p>
+    <h2 class="section-title">私がヒーリングを行う理由</h2>
+    <div class="body-text">
+      <p>私は日々、多くの恋愛や人間関係のお悩みをお伺いしています。</p>
+      <p>復縁したい。<br>忘れられない人がいる。<br>家族との関係に苦しんでいる。<br>職場の人間関係に疲れてしまった。</p>
+      <p>その中で強く感じることがあります。</p>
+      <p>それは、未来を知ることよりも、<br><strong>まず心が疲れ切っている方がとても多い</strong>ということです。</p>
+      <p>どんなに良い未来が視えたとしても、<br>心が不安でいっぱいの状態では、その言葉を受け取ることができません。</p>
+      <p>逆に、心が少し落ち着くだけで、<br>同じ現実でも見え方が変わることがあります。</p>
+      <p>だから私は、鑑定だけではなく、<br>心を整える時間も大切にしています。</p>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- ヒーリングとは -->
+  <div class="section">
+    <p class="section-label">WHAT IS HEALING</p>
+    <h2 class="section-title">ヒーリングとは</h2>
+    <div class="body-text">
+      <p>ヒーリングとは、<br>疲れた心を休ませ、本来の自分らしさを取り戻すための時間です。</p>
+      <p>毎日の生活の中で、私たちはたくさんの感情を抱えながら過ごしています。</p>
+      <div class="emotion-list">
+        <span class="emotion-tag">不安</span>
+        <span class="emotion-tag">怒り</span>
+        <span class="emotion-tag">悲しみ</span>
+        <span class="emotion-tag">後悔</span>
+        <span class="emotion-tag">執着</span>
+        <span class="emotion-tag">焦り</span>
+      </div>
+      <p>それ自体は悪いことではありません。</p>
+      <p>ですが、その状態が長く続くことで、眠れなくなったり、何をしても前向きになれなかったり、同じことばかり考えてしまったり、心の疲れが日常生活へ影響を与えることがあります。</p>
+      <p>ヒーリングは、そのような状態の中で、<br>深呼吸をするように、心を休ませる時間だと私は考えています。</p>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- できること -->
+  <div class="section">
+    <p class="section-label">WHAT I CAN DO</p>
+    <h2 class="section-title">ヒーリングでできること</h2>
+    <div class="body-text">
+      <p>ヒーリングは、誰かの気持ちを操るものではありません。<br>願いを叶える魔法でもありません。<br>未来を保証するものでもありません。</p>
+      <p>私がお手伝いできるのは、<br>心を落ち着かせる時間をつくること。<br>そして、本来の自分らしい状態へ戻るためのお手伝いです。</p>
+      <p>心が穏やかになることで、冷静な判断ができるようになったり、必要以上に不安を抱えなくなったり、前向きな一歩を踏み出しやすくなることがあります。</p>
+      <p>変化の感じ方には個人差があります。<br>何かを強く感じる方もいれば、特に何も感じない方もいらっしゃいます。<br>どちらが良い・悪いということではありません。</p>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- こんな方に -->
+  <div class="section">
+    <p class="section-label">FOR WHOM</p>
+    <h2 class="section-title">このような方におすすめです</h2>
+    <ul class="check-list">
+      <li>恋愛で苦しく、毎日相手のことばかり考えてしまう方</li>
+      <li>忘れられない人がいる方</li>
+      <li>人間関係で心が疲れてしまった方</li>
+      <li>漠然とした不安が続いている方</li>
+      <li>気持ちを切り替えたい方</li>
+      <li>前向きな自分を取り戻したい方</li>
+    </ul>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- 流れ -->
+  <div class="section">
+    <p class="section-label">FLOW</p>
+    <h2 class="section-title">ヒーリングの流れ</h2>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-num">01</span>
+        <div class="flow-content">
+          <h4>お申し込み</h4>
+          <p>現在のお悩みや、気になっていることをお伺いします。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <span class="flow-num">02</span>
+        <div class="flow-content">
+          <h4>日程のご案内</h4>
+          <p>ヒーリングを行う日時をご案内いたします。遠隔で行いますので、ご自宅などリラックスできる場所でお待ちください。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <span class="flow-num">03</span>
+        <div class="flow-content">
+          <h4>ヒーリング</h4>
+          <p>静かな環境で、心を落ち着けながらヒーリングを行います。眠ってしまっても問題ありません。特別なことをする必要もありません。「受け取ります」そのお気持ちだけで十分です。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <span class="flow-num">04</span>
+        <div class="flow-content">
+          <h4>終了後</h4>
+          <p>感じたことや、今後意識すると良いことなどをお伝えいたします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- 当日のお願い -->
+  <div class="section">
+    <p class="section-label">REQUEST</p>
+    <h2 class="section-title">ヒーリングを受ける際のお願い</h2>
+    <div class="body-text">
+      <p>ヒーリング当日は、できるだけゆったり過ごせる環境をおすすめしています。</p>
+    </div>
+    <div class="notice-box">
+      <p>お水を少し多めに飲み、身体を温め、無理をせずお過ごしください。</p>
+      <p>眠気やだるさを感じる方もいらっしゃいます。また、何も感じない方もいらっしゃいます。どちらも自然な反応ですので、ご安心ください。</p>
+    </div>
+  </div>
+
+  <hr class="rule-full">
+
+  <!-- ご理解いただきたいこと -->
+  <div class="section">
+    <p class="section-label">NOTICE</p>
+    <h2 class="section-title">ご理解いただきたいこと</h2>
+    <div class="body-text">
+      <p>ヒーリングは、医療行為ではありません。病気の診断や治療を目的としたものではなく、その効果を保証するものでもありません。</p>
+      <p>また、恋愛成就や復縁など、特定の結果をお約束することもできません。</p>
+      <p>私は、未来を無理に変えることではなく、あなた自身が前を向いて歩いていけるよう、心を整えるお手伝いを大切にしています。</p>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=200&q=80" alt="花" class="closing-image">
+  <p>
+    人生には、頑張る時期もあれば、休む時期もあります。<br>
+    心が疲れてしまった時、無理に前だけを向こうとすると、<br>さらに苦しくなることがあります。<br><br>
+    そんな時こそ、少しだけ立ち止まり、<br>自分自身を労わる時間を持ってみてください。<br><br>
+    あなたが本来持っている力を思い出し、<br>もう一度、自分らしく歩き出すためのお手伝いはできると信じています。<br><br>
+    このご縁が、あなたにとって心安らぐ時間となれば幸いです。
+  </p>
+  <p class="closing-name">ななし</p>
+</div>
+
+<footer>
+  © ななし｜ヒーリング資料
+</footer>
+
+</body>
+</html>
